@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatCurrency } from "@/helpers/format-currency";
 
 interface ProdutcDetailsProps {
@@ -29,9 +30,9 @@ const ProdutcDetails = ({ product }: ProdutcDetailsProps) => {
         setQuantity((prev) => prev + 1);
     }
     return  (
-        <div className="relative z-50 mt-[-1.5rem] rounded-t-3xl py-5 p-5 flex flex-auto flex-col">
+        <div className="relative z-50 mt-[-1.5rem] rounded-t-3xl py-5 p-5 flex flex-auto flex-col overflow-hidden">
             
-            <div className="flex-auto">
+            <div className="flex-auto overflow-hidden">
                     {/* RESTAURANTE */}
                 <div className="flex items-center gap-1.5">
                     <Image 
@@ -48,7 +49,7 @@ const ProdutcDetails = ({ product }: ProdutcDetailsProps) => {
                 <h2 className="mt-1 text-xl font-semibold">{product.name}</h2>
 
                 {/* PREÇO E QUANTIDADE */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between mt-3">
                    <h3 className="text-xl font-semibold">
                         {formatCurrency(product.price)}
                    </h3>
@@ -63,7 +64,8 @@ const ProdutcDetails = ({ product }: ProdutcDetailsProps) => {
                    </div> 
                 </div>
 
-                {/* SOBRE */}
+                <ScrollArea className="h-full">
+                    {/* SOBRE */}
                 <div className="mt-6 space-y-3">
                     <h4 className="font-semibold">Sobre</h4>
                     <p className="text-sm text-muted-foreground">{product.description}</p>
@@ -75,11 +77,14 @@ const ProdutcDetails = ({ product }: ProdutcDetailsProps) => {
                         <ChefHatIcon size={18} />
                         <h4 className="font-semibold">Ingredients</h4>
                     </div>
-                    <p className="text-sm text-muted-foreground">{product.ingredients}</p>
+                    <ul className="list-disc px-5 text-sm text-muted-foreground">
+                        {product.ingredients.map(ingredient => <li key={ingredient}>{ingredient}</li>)}
+                    </ul>
                 </div>
+                </ScrollArea>
             </div>
 
-                <Button className="mt-6 w-full rounded-full">Adicionar à sacola</Button>
+                <Button className="mt-3 w-full rounded-full">Adicionar à sacola</Button>
         </div>
     );
 };
